@@ -1,0 +1,112 @@
+Windows Registry Editor Version 5.00
+
+; --- Общие ---
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\AeDebug]
+"Debugger"="0"
+
+; Исключение нулевой сессии
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters]
+"RestrictNullSessAccess"=dword:00000001
+
+; Safe DLL search mode
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Session Manager]
+"SafeDllSearchMode"=dword:00000001
+
+; Предупреждение при заполнении журнала безопасности (90)
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\EventLog\Security]
+"WarningLevel"=dword:0000005A
+
+; Отключение аудита системных объектов / дополнительные привилегии / запрет перезагрузки при заполнении журнала
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Lsa]
+"AuditBaseObjects"=dword:00000000
+"FullPrivilegeAuditing"=dword:00000000
+"CrashOnAuditFile"=dword:00000000
+
+; Очистка файла подкачки при выключении
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Session Manager\Memory Management]
+"ClearPageFileAtShutdown"=dword:00000001
+
+; ProtectionMode (защита внутренних объектов)
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Session Manager]
+"ProtectionMode"=dword:00000001
+
+; Запрет установки пользователями локальных принтеров
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Print\Providers\LanMan Print Services\Servers]
+"AddPrinterDrivers"=dword:00000001
+
+; Разрешить/запрет изменения паролей (пример — оставляем по умолчанию 0)
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters]
+"DisablePasswordChange"=dword:00000000
+
+; Запрет передачи незашифрованного пароля (включаем запрет)
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters]
+"EnablePlainTextPassword"=dword:00000000
+
+; Password expiry warning (14 дней)
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon]
+"PasswordExpiryWarning"=dword:0000000E
+
+; CachedLogonsCount = 0 (запрет кэширования доменных учеток локально)
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon]
+"CachedLogonsCount"=dword:00000000
+
+; No autorun
+[HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer]
+"NoDriveTypeAutoRun"=dword:000000FF
+
+; Предупреждение при установке неподписанных драйверов (HKCU, Policy=1)
+[HKEY_CURRENT_USER\Software\Microsoft\Non-Driver Signing]
+"Policy"=dword:00000001
+
+; TCP/IP hardening
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\Tcpip\Parameters]
+"EnableICMPRedirect"=dword:00000000
+"EnableSecurityFilters"=dword:00000001
+"KeepAliveTime"=dword:00007530   ; 30000
+"SynAttackProtect"=dword:00000002
+"TcpMaxConnectResponseRetransmissions"=dword:00000002
+"TcpMaxConnectRetransmissions"=dword:00000003
+"TcpMaxDataRetransmissions"=dword:00000003
+"TcpMaxPortsExhausted"=dword:00000003
+"DisableIPSourceRouting"=dword:00000002
+"PerformRouterDiscovery"=dword:00000002
+
+; Ограничение доступа к логам событий
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\EventLog\Application]
+"RestrictGuestAccess"=dword:00000001
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\EventLog\System]
+"RestrictGuestAccess"=dword:00000001
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\EventLog\Security]
+"RestrictGuestAccess"=dword:00000001
+
+; UAC: пример рекомендуемых настроек (см. статью для других комбинаций)
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System]
+"PromptOnSecureDesktop"=dword:00000001
+"ConsentPromptBehaviorAdmin"=dword:00000005
+"ValidateAdminCodeSignatures"=dword:00000000
+"EnableLUA"=dword:00000001
+"EnableInstallerDetection"=dword:00000001
+"FilterAdministratorToken"=dword:00000001
+"ConsentPromptBehaviorUser"=dword:00000003
+"EnableSecureUIAPaths"=dword:00000001
+"EnableVirtualization"=dword:00000001
+"EnableUIADesktopToggle"=dword:00000000
+"ShutdownWithoutLogon"=dword:00000000
+
+; Не показывать имя последнего вошедшего пользователя
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System]
+"DontDisplayLastUserName"=dword:00000001
+
+; LM / anonymous / shares
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Lsa]
+"lmcompatibilitylevel"=dword:00000005
+"restrictanonymous"=dword:00000001
+
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\LanManServer\Parameters]
+"AutoShareServer"=dword:00000000
+"AutoShareWks"=dword:00000000
+
+; Legal notice (пустые строки — убрать подсказку/заголовок)
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System]
+"LegalNoticeCaption"=""
+"LegalNoticeText"=""
